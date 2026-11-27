@@ -173,7 +173,7 @@ npm install
 
 ### Environment variables
 
-Create a file named `.env.local` in the project root:
+Copy `.env.example` to `.env.local` in the project root and fill in your key:
 
 ```bash
 YOUCAM_API_KEY=your_youcam_api_key
@@ -182,7 +182,7 @@ YOUCAM_API_KEY=your_youcam_api_key
 | Variable         | Required | Description                                       |
 | ---------------- | -------- | ------------------------------------------------- |
 | `YOUCAM_API_KEY` | Yes      | Server-side key for the YouCam AI Skin Analysis API |
-| `NEXT_PUBLIC_SITE_URL` | No | Public site URL used in share messages and on share images (e.g. `https://your-domain.com`). Defaults to the current origin. |
+| `NEXT_PUBLIC_SITE_URL` | No | Public site URL used in share images, copied messages, WhatsApp and email links. Production: `https://letafe.vercel.app` (also the built-in fallback). Leave unset locally to link to your dev origin. |
 
 `.env*` files are listed in `.gitignore`, so `.env.local` is never committed. Never prefix `YOUCAM_API_KEY` with `NEXT_PUBLIC_`: the key must stay on the server. (`NEXT_PUBLIC_SITE_URL` is public by design and contains no secret.)
 

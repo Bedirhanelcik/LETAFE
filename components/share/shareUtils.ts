@@ -1,14 +1,21 @@
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { ShareData } from "./shareImage";
 
+/** LETAFÉ's production domain — the default link in share images, messages, WhatsApp and email. */
+export const PRODUCTION_SITE_URL = "https://letafe.vercel.app";
+
 /**
- * Public site URL used in share messages and on the image.
- * Set `NEXT_PUBLIC_SITE_URL` (e.g. your production domain) to pin it; otherwise the current
- * origin is used, so a deployment always links to itself — no invented domain.
+ * Public site URL used in share messages and on the share image.
+ *
+ * 1. `NEXT_PUBLIC_SITE_URL`, when configured (inlined at build time).
+ * 2. In production builds, the LETAFÉ production domain — never localhost.
+ * 3. Only in local development (`npm run dev`), the current origin, e.g. http://localhost:3000.
  */
 export function siteUrl() {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "");
-  return configured || window.location.origin;
+  if (configured) return configured;
+  if (process.env.NODE_ENV === "production") return PRODUCTION_SITE_URL;
+  return window.location.origin;
 }
 
 export function siteHost(url: string) {
