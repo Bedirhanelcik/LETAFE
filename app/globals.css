@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+/* ─── LETAFÉ design tokens ─────────────────────────────────────────── */
+:root {
+  --bg: #f8f7f4; /* warm off-white */
+  --surface: #ffffff;
+  --ink: #242424; /* charcoal */
+  --ink-soft: #5d5d5b;
+  --ink-faint: #7f8083;
+  --mist: #e9e8e4; /* soft gray */
+  --silver: #b8babd; /* muted silver */
+  --accent: #a6b9c5; /* restrained accent */
+  --accent-deep: #557083; /* accent tuned for text contrast */
+  --accent-wash: #e3eaee;
+  --line: rgba(36, 36, 36, 0.09);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --header-h: 72px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-mist: var(--mist);
+  --color-silver: var(--silver);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-wash: var(--accent-wash);
+  --color-line: var(--line);
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-instrument-serif);
+  --ease-spring: var(--ease-spring);
+  --ease-out-expo: var(--ease-out-expo);
+}
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent-wash);
+  color: var(--ink);
+}
+
+/* Tailwind v4 resets buttons to the default cursor — restore the pointer for anything clickable. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  label:has(input[type="checkbox"]) {
+    cursor: pointer;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 3px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hidden for a moment on reload while a stored (non-default) language is applied. */
+html.lang-pending body > :not(.intro) {
+  opacity: 0;
+}
+body > * {
+  transition: opacity 0.25s ease;
+}
+
+/* ─── Brand intro (≈2.6s, once per session) ───────────────────────── */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  animation: intro-out 0.75s var(--ease-spring) 1.95s forwards;
+}
+.intro-seen .intro {
+  display: none;
+}
+.intro-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: intro-lift 0.75s var(--ease-spring) 1.85s forwards;
+}
+.intro-word {
+  display: flex;
+  font-family: var(--font-instrument-serif), serif;
+  font-size: clamp(2.6rem, 9vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: 0.32em;
+  margin-right: -0.32em; /* optically re-center tracked wordmark */
+  color: var(--ink);
+  animation: intro-track 1.6s var(--ease-out-expo) 0.1s both;
+}
+.intro-word span {
+  display: inline-block;
+  opacity: 0;
+  animation: intro-letter 0.9s var(--ease-out-expo) both;
+}
+.intro-rule {
+  position: relative;
+  margin-top: 1.6rem;
+  height: 1px;
+  width: min(220px, 50vw);
+  background: var(--mist);
+  overflow: hidden;
+}
+.intro-rule::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: intro-rule 1.1s var(--ease-out-expo) 0.55s forwards;
+}
+.intro-tag {
+  margin-top: 1.1rem;
+  font-size: 10px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-right: -0.42em;
+  opacity: 0;
+  animation: intro-fade 0.8s var(--ease-out-expo) 0.95s forwards;
+}
+.intro-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  top: 50%;
+  background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent) 70%, transparent);
+  opacity: 0;
+  animation: intro-scan 1.3s var(--ease-spring) 0.35s forwards;
+}
+
+@keyframes intro-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+@keyframes intro-track {
+  from {
+    letter-spacing: 0.6em;
+    margin-right: -0.6em;
+  }
+}
+@keyframes intro-rule {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes intro-fade {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes intro-scan {
+  0% {
+    opacity: 0;
+    transform: translateY(-22vh);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(22vh);
+  }
+}
+@keyframes intro-lift {
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+    filter: blur(4px);
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ─── Shared motion utilities ─────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+@keyframes ping-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.ping-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping-ring 2.8s var(--ease-out-expo) infinite;
+}
+
+@keyframes shimmer-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+.shimmer-bar {
+  animation: shimmer-bar 2.4s var(--ease-spring) infinite;
+}
+
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(0%);
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .intro {
+    animation-duration: 0.3s;
+    animation-delay: 0.6s;
+  }
+  .intro-word,
+  .intro-word span,
+  .intro-rule::after,
+  .intro-tag {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+  }
+  .intro-scan,
+  .pulse-dot,
+  .ping-ring,
+  .shimmer-bar {
+    animation: none !important;
+  }
+}
